@@ -148,6 +148,25 @@ describe('installPackages', () => {
 		]);
 	});
 
+	it('should map qemu-user-static to qemu-user-binfmt with apt', async () => {
+		vi.mocked(exec.execWithOutput).mockResolvedValue({
+			exitCode: 0,
+			stdout: '',
+			stderr: '',
+		});
+
+		await installPackages('apt', ['debootstrap', 'qemu-user-static']);
+
+		expect(exec.execWithOutput).toHaveBeenCalledWith('sudo', [
+			'apt-get',
+			'install',
+			'--no-install-recommends',
+			'-y',
+			'debootstrap',
+			'qemu-user-binfmt',
+		]);
+	});
+
 	it('should install packages with dnf', async () => {
 		vi.mocked(exec.execWithOutput).mockResolvedValue({
 			exitCode: 0,

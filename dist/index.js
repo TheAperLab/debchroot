@@ -25581,13 +25581,17 @@ async function getSudo() {
 async function installPackages(pm, packages) {
   const sudo = await getSudo();
   switch (pm) {
-    case "apt":
+    case "apt": {
+      const aptPackages = packages.map(
+        (p) => p === "qemu-user-static" ? "qemu-user-binfmt" : p
+      );
       await execWithOutput(sudo || "apt-get", ["apt-get", "update"].filter(Boolean));
       await execWithOutput(
         sudo || "apt-get",
-        ["apt-get", "install", "--no-install-recommends", "-y", ...packages].filter(Boolean)
+        ["apt-get", "install", "--no-install-recommends", "-y", ...aptPackages].filter(Boolean)
       );
       break;
+    }
     case "dnf":
       await execWithOutput(sudo || "dnf", ["dnf", "install", "-y", ...packages].filter(Boolean));
       break;
