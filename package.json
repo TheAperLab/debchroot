@@ -3,11 +3,12 @@
   "version": "2.0.0",
   "description": "Cross-distribution rootfs creation and chroot execution for GitHub Actions",
   "main": "dist/index.js",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "build": "esbuild src/main.ts --bundle --platform=node --target=node20 --outfile=dist/index.js",
     "dev": "esbuild src/main.ts --bundle --platform=node --target=node20 --outfile=dist/index.js",
     "clean": "rm -rf dist",
-    "all": "npm run clean && npm run build",
+    "all": "pnpm run clean && pnpm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

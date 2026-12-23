@@ -17,7 +17,7 @@ A GitHub Action for creating cross-distribution rootfs and executing commands in
 - uses: NekoSekaiMoe/debchroot@main
   with:
     distro: 'debian'
-    version: 'bookworm'
+    version: 'trixie'
     arch: 'arm64'
 
 - run: debsh uname -a
@@ -31,7 +31,7 @@ A GitHub Action for creating cross-distribution rootfs and executing commands in
 - uses: NekoSekaiMoe/debchroot@main
   with:
     distro: 'debian'
-    version: 'bookworm'  # or 'bullseye', 'trixie'
+    version: 'trixie'  # or 'forky', 'bookworm'
     arch: 'arm64'
     packages: 'curl git'
 ```
@@ -52,7 +52,7 @@ A GitHub Action for creating cross-distribution rootfs and executing commands in
 - uses: NekoSekaiMoe/debchroot@main
   with:
     distro: 'alpine'
-    version: 'v3.19'  # or 'edge'
+    version: 'v3.25'  # or 'edge'
     arch: 'arm64'
     packages: 'curl git'
 ```
@@ -63,7 +63,7 @@ A GitHub Action for creating cross-distribution rootfs and executing commands in
 - uses: NekoSekaiMoe/debchroot@main
   with:
     distro: 'fedora'
-    version: '40'
+    version: '45'
     arch: 'arm64'
 ```
 
@@ -73,7 +73,7 @@ A GitHub Action for creating cross-distribution rootfs and executing commands in
 - uses: NekoSekaiMoe/debchroot@main
   with:
     distro: 'opensuse'
-    version: 'tumbleweed'  # or 'leap/15.5'
+    version: 'tumbleweed'  # or 'leap/16.1'
     arch: 'arm64'
 ```
 
@@ -83,16 +83,16 @@ A GitHub Action for creating cross-distribution rootfs and executing commands in
 |-------|-------------|----------|---------|
 | `distro` | Target distribution (debian, ubuntu, arch, alpine, fedora, opensuse) | No | `debian` |
 | `arch` | Target architecture (amd64, arm64, armhf, i386) | No | `arm64` |
-| `version` | Distribution version | No | `bookworm` |
+| `version` | Distribution version | No | `trixie` |
 | `packages` | Additional packages (space-separated) | No | `""` |
 
 ### Version Guidelines
 
-- **Debian/Ubuntu**: Use release codenames (`bookworm`, `bullseye`, `jammy`, `noble`)
+- **Debian/Ubuntu**: Use release codenames (`bookworm`, `trixie`, `forky`, `noble`, `resolute`)
 - **Arch**: Version is ignored (`base`)
-- **Alpine**: Use `v3.19`, `v3.20`, `edge`
-- **Fedora**: Use version numbers (`39`, `40`, `rawhide`)
-- **openSUSE**: Use `tumbleweed` or `leap/15.5` format
+- **Alpine**: Use `v3.24`, `v3.25`, `edge`
+- **Fedora**: Use version numbers (`44`, `45`, `rawhide`)
+- **openSUSE**: Use `tumbleweed` or `leap/16.1` format
 
 ## Outputs
 
@@ -139,14 +139,14 @@ This action can run on various Linux distributions:
 ### Building
 
 ```bash
-npm install
-npm run build
+pnpm install
+pnpm run build
 ```
 
 ### Testing Locally
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 ## License

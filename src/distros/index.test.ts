@@ -118,13 +118,13 @@ describe('getDistroHandler', () => {
 describe('Exports', () => {
 	it('should export DistroHandler interface', () => {
 		// TypeScript compile-time check - if this compiles, the export works
-		const checkType: typeof import('./index').DistroHandler =
+		const checkType: import('./index').DistroHandler =
 			{} as unknown as import('./base').DistroHandler;
 		expect(checkType).toBeDefined();
 	});
 
 	it('should export DistroConfig interface', () => {
-		const checkType: typeof import('./index').DistroConfig =
+		const checkType: import('./index').DistroConfig =
 			{} as unknown as import('./base').DistroConfig;
 		expect(checkType).toBeDefined();
 	});

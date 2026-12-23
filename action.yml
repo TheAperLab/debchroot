@@ -25,14 +25,14 @@ inputs:
   version:
     description: |
       Distribution version:
-      - debian: bookworm, bullseye, trixie, etc.
-      - ubuntu: jammy, noble, etc.
+      - debian: bookworm, trixie, forky, etc.
+      - ubuntu: noble, resolute, etc.
       - arch: base (ignored)
-      - alpine: v3.19, v3.20, edge, etc.
-      - fedora: 39, 40, rawhide, etc.
-      - opensuse: leap/15.5, tumbleweed, etc.
+      - alpine: v3.24, v3.25, edge, etc.
+      - fedora: 44, 45, rawhide, etc.
+      - opensuse: leap/16.1, tumbleweed, etc.
     required: false
-    default: 'bookworm'
+    default: 'trixie'
   
   packages:
     description: 'Additional packages to install (space-separated)'

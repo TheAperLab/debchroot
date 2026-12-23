@@ -13,14 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-          cache: 'yarn'
+          cache: 'pnpm'
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
       - name: Run tests with coverage
-        run: yarn test:coverage
+        run: pnpm test:coverage
 
   # Test Debian/Ubuntu
   test-debian:
@@ -29,13 +32,13 @@ jobs:
       matrix:
         include:
           - distro: debian
-            version: bookworm
+            version: trixie
             arch: arm64
           - distro: debian
-            version: bullseye
+            version: bookworm
             arch: amd64
           - distro: ubuntu
-            version: jammy
+            version: noble
             arch: arm64
     steps:
       - uses: actions/checkout@v6
@@ -54,9 +57,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - version: v3.19
+          - version: v3.24
             arch: arm64
-          - version: v3.20
+          - version: v3.25
             arch: amd64
     steps:
       - uses: actions/checkout@v6

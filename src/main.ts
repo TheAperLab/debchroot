@@ -9,7 +9,7 @@ export async function run(): Promise<void> {
 		// Get inputs
 		const distro = core.getInput('distro') || 'debian';
 		const arch = core.getInput('arch') || 'arm64';
-		const version = core.getInput('version') || 'bookworm';
+		const version = core.getInput('version') || 'trixie';
 		const packagesInput = core.getInput('packages') || '';
 		const packages = packagesInput.split(/\s+/).filter((p) => p.length > 0);
 
